@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-6114
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.mixedcropgrowingoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-6114")
+  (:iri-base "https://itonami.cloud/ns/mixed-crop-growing-operations#")
+
+  (class :mixed-crop-growing-operations/CropPlot
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-crop-growing-operations/DomainGovernedArtifact])
+    (:primary-key :mixed-crop-growing-operations/entityId)
+    (:required [:mixed-crop-growing-operations/entityId :mixed-crop-growing-operations/plotName :mixed-crop-growing-operations/areaHectares :mixed-crop-growing-operations/soilType :mixed-crop-growing-operations/lastSoilTestDate :mixed-crop-growing-operations/irrigationAvailable])
+    (:invariant "The governor never dispatches hardware itself; :high and :safety-critical actions require human sign-off before any robot execution.")
+    (:meaning "governor"))
+
+  (class :mixed-crop-growing-operations/CropVariety
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-crop-growing-operations/DomainGovernedArtifact])
+    (:primary-key :mixed-crop-growing-operations/entityId)
+    (:required [:mixed-crop-growing-operations/entityId :mixed-crop-growing-operations/varietyName :mixed-crop-growing-operations/growthCycleDays :mixed-crop-growing-operations/plantingDensityPerHectare :mixed-crop-growing-operations/expectedYieldTonnesPerHectare :mixed-crop-growing-operations/marketPricePerTonne])
+    (:invariant "The actor proposes actions across diverse crop plots but cannot bypass governor policy gates; all proposals are evaluated against active Gov")
+    (:meaning "actor"))
+
+  (class :mixed-crop-growing-operations/FieldRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-crop-growing-operations/DomainGovernedArtifact])
+    (:primary-key :mixed-crop-growing-operations/entityId)
+    (:required [:mixed-crop-growing-operations/entityId :mixed-crop-growing-operations/robotModel :mixed-crop-growing-operations/batteryLevelPercent :mixed-crop-growing-operations/lastMaintenanceDate :mixed-crop-growing-operations/operationalStatus :mixed-crop-growing-operations/telemetryEnabled])
+    (:invariant "Every harvest record must carry a valid auditLedgerHash; entries are immutable once written and cannot be modified or deleted.")
+    (:meaning "ledger"))
+
+  (class :mixed-crop-growing-operations/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-crop-growing-operations/DomainGovernedArtifact])
+    (:primary-key :mixed-crop-growing-operations/entityId)
+    (:required [:mixed-crop-growing-operations/entityId :mixed-crop-growing-operations/policyName :mixed-crop-growing-operations/riskLevel :mixed-crop-growing-operations/requiresHumanSignoff :mixed-crop-growing-operations/geofenceRadiusMeters :mixed-crop-growing-operations/lastModifiedDate])
+    (:invariant "A crop plot cannot be registered without a soilType value; lastSoilTestDate must not be older than 365 days for active planting decisions.")
+    (:meaning "constraint"))
+
+  (class :mixed-crop-growing-operations/HarvestRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-crop-growing-operations/DomainGovernedArtifact])
+    (:primary-key :mixed-crop-growing-operations/entityId)
+    (:required [:mixed-crop-growing-operations/entityId :mixed-crop-growing-operations/harvestDate :mixed-crop-growing-operations/yieldTonnes :mixed-crop-growing-operations/qualityGrade :mixed-crop-growing-operations/destinationMarket :mixed-crop-growing-operations/auditLedgerHash])
+    (:invariant "A field robot cannot operate within a geofenceRadiusMeters of a GovernorPolicy with requiresHumanSignoff=true unless an OperatorSession has")
+    (:meaning "safety"))
+
+  (class :mixed-crop-growing-operations/OperatorSession
+    (:extends [:kotoba/Resource])
+    (:implements [:mixed-crop-growing-operations/DomainGovernedArtifact])
+    (:primary-key :mixed-crop-growing-operations/entityId)
+    (:required [:mixed-crop-growing-operations/entityId :mixed-crop-growing-operations/operatorName :mixed-crop-growing-operations/sessionStart :mixed-crop-growing-operations/approvalsGranted :mixed-crop-growing-operations/approvalsDenied :mixed-crop-growing-operations/sessionActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A session record for the grower-operator interacting with the system, tracking approvals, overrides, and console activity."))
+
+  (relation :mixed-crop-growing-operations/plotContainsVariety
+    (:from :mixed-crop-growing-operations/CropPlot)
+    (:to :mixed-crop-growing-operations/CropVariety)
+    (:foreign-key :mixed-crop-growing-operations/entityId))
+
+  (relation :mixed-crop-growing-operations/robotOperatesOnPlot
+    (:from :mixed-crop-growing-operations/FieldRobot)
+    (:to :mixed-crop-growing-operations/CropPlot)
+    (:foreign-key :mixed-crop-growing-operations/entityId))
+
+  (relation :mixed-crop-growing-operations/governorPolicyGatesRobot
+    (:from :mixed-crop-growing-operations/GovernorPolicy)
+    (:to :mixed-crop-growing-operations/FieldRobot)
+    (:foreign-key :mixed-crop-growing-operations/entityId))
+
+  (relation :mixed-crop-growing-operations/harvestFromPlot
+    (:from :mixed-crop-growing-operations/HarvestRecord)
+    (:to :mixed-crop-growing-operations/CropPlot)
+    (:foreign-key :mixed-crop-growing-operations/entityId))
+
+  (relation :mixed-crop-growing-operations/operatorSessionApprovesHarvest
+    (:from :mixed-crop-growing-operations/OperatorSession)
+    (:to :mixed-crop-growing-operations/HarvestRecord)
+    (:foreign-key :mixed-crop-growing-operations/entityId))
+
+  (action :mixed-crop-growing-operations/register-crop-plot
+    (:target :mixed-crop-growing-operations/CropPlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new field plot with soil data, area measurement, and irrigation status into the grower's operating record."))
+
+  (action :mixed-crop-growing-operations/dispatch-robot-task
+    (:target :mixed-crop-growing-operations/FieldRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a sowing, weeding, or harvest-support task to a field robot, subject to governor policy gating."))
+
+  (action :mixed-crop-growing-operations/approve-high-risk-action
+    (:target :mixed-crop-growing-operations/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Grant human sign-off for a high or safety-critical robot action gated by the governor policy."))
+
+  (action :mixed-crop-growing-operations/log-harvest-event
+    (:target :mixed-crop-growing-operations/HarvestRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a harvest event with yield, quality grade, and destination, writing to the immutable audit ledger."))
+
+  (action :mixed-crop-growing-operations/initiate-operator-session
+    (:target :mixed-crop-growing-operations/OperatorSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new operator session for the grower to review pending approvals, monitor robot telemetry, and manage plots."))
+
+)
