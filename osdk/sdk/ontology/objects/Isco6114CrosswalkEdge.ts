@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropVariety } from './CropVariety.js';
-import type { FieldRobot } from './FieldRobot.js';
-import type { HarvestRecord } from './HarvestRecord.js';
+import type { Isco6114ConceptNode } from './Isco6114ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CropPlot {
+export namespace Isco6114CrosswalkEdge {
   export type PropertyKeys =
-    | 'areaHectares'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'irrigationAvailable'
-    | 'lastSoilTestDate'
-    | 'plotName'
-    | 'soilType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatingRobot: $SingleLinkAccessor<FieldRobot>;
-    readonly sourcePlot: $SingleLinkAccessor<HarvestRecord>;
-    readonly varietyRecords: CropVariety.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6114ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace CropPlot {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +82,33 @@ export namespace CropPlot {
     /**
      *   property status: active
      *
-     *   display name: 'IrrigationAvailable'
+     *   display name: 'MappingRelation'
      */
-    readonly irrigationAvailable: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSoilTestDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSoilTestDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlotName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly plotName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoilType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly soilType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace CropPlot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CropPlot, CropPlot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6114CrosswalkEdge, Isco6114CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CropPlot.Props = keyof CropPlot.Props,
-  > = $Osdk.Instance<CropPlot, OPTIONS, K>;
+    K extends keyof Isco6114CrosswalkEdge.Props = keyof Isco6114CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6114CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CropPlot.Props = keyof CropPlot.Props,
+    K extends keyof Isco6114CrosswalkEdge.Props = keyof Isco6114CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CropPlot extends $ObjectTypeDefinition {
+export interface Isco6114CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CropPlot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6114CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CropPlot.ObjectSet;
-    props: CropPlot.Props;
-    linksType: CropPlot.Links;
-    strictProps: CropPlot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CropPlot';
-    description: 'A physical field plot managed by the grower, containing one or more crop varieties with associated soil and yield data.';
-    displayName: 'Crop Plot';
+    objectSet: Isco6114CrosswalkEdge.ObjectSet;
+    props: Isco6114CrosswalkEdge.Props;
+    linksType: Isco6114CrosswalkEdge.Links;
+    strictProps: Isco6114CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6114CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6114 concepts to external registries.';
+    displayName: 'ISCO-6114 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,30 @@ export interface CropPlot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatingRobot: $ObjectMetadata.Link<FieldRobot, false>;
-      sourcePlot: $ObjectMetadata.Link<HarvestRecord, false>;
-      varietyRecords: $ObjectMetadata.Link<CropVariety, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco6114ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface CropPlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +217,33 @@ export interface CropPlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IrrigationAvailable'
+       *   display name: 'MappingRelation'
        */
-      irrigationAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSoilTestDate'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSoilTestDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlotName'
+       *   display name: 'RepositoryAnchorId'
        */
-      plotName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoilType'
+       *   display name: 'TargetConceptCode'
        */
-      soilType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface CropPlot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CropPlot';
+    rid: 'ri.Isco6114CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CropPlot = {
+export const Isco6114CrosswalkEdge = {
   type: 'object',
-  apiName: 'CropPlot',
+  apiName: 'Isco6114CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CropPlot',
+    rid: 'ri.Isco6114CrosswalkEdge',
   },
-} satisfies CropPlot & { internalDoNotUseMetadata: { rid: string } } as CropPlot;
+} satisfies Isco6114CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6114CrosswalkEdge;
