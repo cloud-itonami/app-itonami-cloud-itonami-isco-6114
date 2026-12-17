@@ -1,5 +1,3 @@
-export { approveHighRiskAction } from './actions/approveHighRiskAction.js';
-export { dispatchRobotTask } from './actions/dispatchRobotTask.js';
-export { initiateOperatorSession } from './actions/initiateOperatorSession.js';
-export { logHarvestEvent } from './actions/logHarvestEvent.js';
-export { registerCropPlot } from './actions/registerCropPlot.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

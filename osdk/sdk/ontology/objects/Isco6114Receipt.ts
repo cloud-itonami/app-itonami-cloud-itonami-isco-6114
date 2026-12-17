@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HarvestRecord } from './HarvestRecord.js';
+import type { Isco6114SchemeEntry } from './Isco6114SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OperatorSession {
+export namespace Isco6114Receipt {
   export type PropertyKeys =
-    | 'approvalsDenied'
-    | 'approvalsGranted'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'operatorName'
-    | 'sessionActive'
-    | 'sessionStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly approvedHarvests: HarvestRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6114SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalsDenied'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalsDenied: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ApprovalsGranted'
-     */
-    readonly approvalsGranted: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace OperatorSession {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace OperatorSession {
     /**
      *   property status: active
      *
-     *   display name: 'OperatorName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operatorName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionActive'
+     *   display name: 'ReceiptId'
      */
-    readonly sessionActive: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace OperatorSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OperatorSession, OperatorSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6114Receipt, Isco6114Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorSession.Props = keyof OperatorSession.Props,
-  > = $Osdk.Instance<OperatorSession, OPTIONS, K>;
+    K extends keyof Isco6114Receipt.Props = keyof Isco6114Receipt.Props,
+  > = $Osdk.Instance<Isco6114Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OperatorSession.Props = keyof OperatorSession.Props,
+    K extends keyof Isco6114Receipt.Props = keyof Isco6114Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OperatorSession extends $ObjectTypeDefinition {
+export interface Isco6114Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OperatorSession';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco6114Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OperatorSession.ObjectSet;
-    props: OperatorSession.Props;
-    linksType: OperatorSession.Links;
-    strictProps: OperatorSession.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'OperatorSession';
-    description: 'A session record for the grower-operator interacting with the system, tracking approvals, overrides, and console activity.';
-    displayName: 'Operator Session';
+    objectSet: Isco6114Receipt.ObjectSet;
+    props: Isco6114Receipt.Props;
+    linksType: Isco6114Receipt.Links;
+    strictProps: Isco6114Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6114Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6114.';
+    displayName: 'ISCO-6114 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface OperatorSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      approvedHarvests: $ObjectMetadata.Link<HarvestRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6114SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalsDenied'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalsDenied: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ApprovalsGranted'
-       */
-      approvalsGranted: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface OperatorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface OperatorSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperatorName'
+       *   display name: 'OntologyVerificationState'
        */
-      operatorName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionActive'
+       *   display name: 'ReceiptId'
        */
-      sessionActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface OperatorSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.OperatorSession';
+    rid: 'ri.Isco6114Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OperatorSession = {
+export const Isco6114Receipt = {
   type: 'object',
-  apiName: 'OperatorSession',
+  apiName: 'Isco6114Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OperatorSession',
+    rid: 'ri.Isco6114Receipt',
   },
-} satisfies OperatorSession & { internalDoNotUseMetadata: { rid: string } } as OperatorSession;
+} satisfies Isco6114Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6114Receipt;
